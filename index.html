@@ -226,8 +226,8 @@ function update() {
         document.getElementById('timer').innerText = `${m<10?'0':''}${m}:${s<10?'0':''}${s}.${ms<10?'0':''}${ms}`;
     }
 
-    // Скорость передвижения снижена (было 2.3)
-    let speed = 1.6;
+    // Скорость передвижения 
+    let speed = 1.3;
     let moveX = 0, moveY = 0;
     if(keys['KeyW']){ moveX += Math.cos(player.dir)*speed; moveY += Math.sin(player.dir)*speed; }
     if(keys['KeyS']){ moveX -= Math.cos(player.dir)*speed; moveY -= Math.sin(player.dir)*speed; }
@@ -240,8 +240,8 @@ function update() {
         if(map[ny][nx] === 3) initLevel(currentLevel+1);
     }
     
-    // Прыжок стал чуть выше (было 12)
-    if(keys['Space'] && player.z === 0) player.vY = 15;
+    // Прыжок 
+    if(keys['Space'] && player.z === 0) player.vY = 18;
     player.z += player.vY;
     if(player.z > 0) player.vY -= 0.8; else { player.z = 0; player.vY = 0; }
     renderOffset = player.lookOffset + player.z;
