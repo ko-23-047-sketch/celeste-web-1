@@ -21,7 +21,6 @@
             padding: 10px; border: 1px solid #f00; font-size: 14px; width: 220px; z-index: 50; color: white;
         }
 
-        /* --- НОВОЕ: Стили для панели настроек --- */
         #settings {
             position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8);
             padding: 10px; border: 1px solid #f00; font-size: 14px; z-index: 50; color: white;
@@ -47,7 +46,6 @@
         <p>Авторизуйтесь, чтобы попасть в таблицу рекордов</p>
     </div>
 
-    <!-- НОВОЕ: Блок настройки чувствительности -->
     <div id="settings">
         <label for="sens-slider">SENSITIVITY: <span id="sens-val">1.0</span></label><br>
         <input type="range" id="sens-slider" min="0.1" max="3.0" step="0.1" value="1.0">
@@ -71,7 +69,7 @@
     <canvas id="game"></canvas>
 
 <script>
-// --- КОНФИГУРАЦИЯ FIREBASE ---
+
 const firebaseConfig = {
     apiKey: "AIzaSyApp_aGExfiyGN8-gaz9LrpcElo0eH2qog",
     authDomain: "doooooooooom-c6131.firebaseapp.com",
@@ -123,7 +121,7 @@ async function loadLeaderboard() {
     } catch (e) { list.innerHTML = "Ошибка загрузки"; }
 }
 
-// --- НОВОЕ: Логика чувствительности мыши ---
+
 let mouseSensitivity = parseFloat(localStorage.getItem('doom_sens')) || 1.0;
 const sensSlider = document.getElementById('sens-slider');
 const sensVal = document.getElementById('sens-val');
@@ -197,13 +195,11 @@ canvas.onclick = () => { if(player.alive) canvas.requestPointerLock(); };
 
 document.onmousemove = (e) => {
     if(document.pointerLockElement === canvas) {
-        // --- НОВОЕ: Умножаем смещение мыши на mouseSensitivity ---
         player.dir += e.movementX * 0.002 * mouseSensitivity;
         player.lookOffset = Math.max(-300, Math.min(300, player.lookOffset - e.movementY * 1.5 * mouseSensitivity));
     }
 };
 
-// --- НОВОЕ: Стрельба только при клике по самому канвасу (чтобы ползунок не вызывал выстрел) ---
 canvas.onmousedown = () => {
     if(!player.alive || document.pointerLockElement !== canvas) return;
     player.isFiring = true; player.fireFrame = 5;
@@ -230,7 +226,8 @@ function update() {
         document.getElementById('timer').innerText = `${m<10?'0':''}${m}:${s<10?'0':''}${s}.${ms<10?'0':''}${ms}`;
     }
 
-    let speed = 2.3;
+    // Скорость передвижения снижена (было 2.3)
+    let speed = 1.6;
     let moveX = 0, moveY = 0;
     if(keys['KeyW']){ moveX += Math.cos(player.dir)*speed; moveY += Math.sin(player.dir)*speed; }
     if(keys['KeyS']){ moveX -= Math.cos(player.dir)*speed; moveY -= Math.sin(player.dir)*speed; }
@@ -243,7 +240,8 @@ function update() {
         if(map[ny][nx] === 3) initLevel(currentLevel+1);
     }
     
-    if(keys['Space'] && player.z === 0) player.vY = 12;
+    // Прыжок стал чуть выше (было 12)
+    if(keys['Space'] && player.z === 0) player.vY = 15;
     player.z += player.vY;
     if(player.z > 0) player.vY -= 0.8; else { player.z = 0; player.vY = 0; }
     renderOffset = player.lookOffset + player.z;
