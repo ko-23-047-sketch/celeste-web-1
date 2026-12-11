@@ -243,7 +243,7 @@ function update() {
     // Прыжок 
     if(keys['Space'] && player.z === 0) player.vY = 18;
     player.z += player.vY;
-    if(player.z > 0) player.vY -= 0.2; else { player.z = 0; player.vY = 0; }
+    if(player.z > 0) player.vY -= 0.5; else { player.z = 0; player.vY = 0; }
     renderOffset = player.lookOffset + player.z;
 
     if(player.fireFrame > 0) player.fireFrame--; else player.isFiring = false;
